@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ironwood Intelligence — African Real Estate Market Data</title>
-<meta name="description" content="Institutional-grade real estate market data for Africa. District-level asking-price benchmarks, development pipeline, and sourced research across eight African markets — built from ~103,000 observed listings."/>
+<meta name="description" data-live-tpl="Institutional-grade real estate market data for Africa. District-level asking-price benchmarks, development pipeline, and sourced research across {markets-word-lc} live African markets — built from ~{listings-k} observed listings." content="Institutional-grade real estate market data for Africa. District-level asking-price benchmarks, development pipeline, and sourced research across five live African markets — built from ~300,000 observed listings."/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="Ironwood Intelligence"/>
 <link rel="canonical" href="https://www.ironwoodintelligence.com/"/>
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Ironwood Intelligence"/>
 <meta property="og:title" content="Ironwood Intelligence — African Real Estate Market Data"/>
-<meta property="og:description" content="District-level asking-price benchmarks, development pipeline, and sourced research across eight African markets."/>
+<meta property="og:description" data-live-tpl="District-level asking-price benchmarks, development pipeline, and sourced research across {markets-word-lc} live African markets." content="District-level asking-price benchmarks, development pipeline, and sourced research across five live African markets."/>
 <meta property="og:url" content="https://www.ironwoodintelligence.com/"/>
 <meta property="og:image" content="https://ironwoodintelligence.com/og-image.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Ironwood Intelligence — African Real Estate Market Data"/>
-<meta name="twitter:description" content="District-level asking-price benchmarks across eight African markets — built from ~103,000 observed listings."/>
+<meta name="twitter:description" data-live-tpl="District-level asking-price benchmarks across {markets-word-lc} live African markets — built from ~{listings-k} observed listings." content="District-level asking-price benchmarks across five live African markets — built from ~300,000 observed listings."/>
 <meta name="twitter:image" content="https://ironwoodintelligence.com/og-image.jpg"/>
 
 <!-- Structured Data -->
@@ -29,7 +29,7 @@
   "name": "Ironwood Intelligence",
   "url": "https://www.ironwoodintelligence.com",
   "logo": "https://ironwoodintelligence.com/assets/apple-touch-icon.png",
-  "description": "Institutional-grade real estate market data platform for African markets. Live coverage: Morocco, Tunisia, Kenya, Egypt, Nigeria, South Africa, Uganda and Ethiopia.",
+  "description": "Institutional-grade real estate market data platform for African markets: district-level asking-price benchmarks built from observed listings.",
   "contactPoint": {"@type": "ContactPoint", "email": "business@ironwoodintelligence.com", "contactType": "sales"},
   "areaServed": ["Morocco", "Tunisia", "Kenya", "Egypt", "Nigeria", "South Africa", "Uganda", "Ethiopia", "Africa"]
 }
@@ -107,6 +107,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,248,.96);border-bo
 .hs:not(:first-child){padding-left:26px;}
 .hs b{display:block;font-family:var(--disp);font-size:32px;font-weight:800;color:var(--cream);letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
 .hs b i{font-style:normal;color:var(--gold-lt);}
+.hs b span{font:inherit;letter-spacing:inherit;color:inherit;text-transform:none;}
 .hs span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,228,.42);}
 @media(max-width:800px){.hero-stats{grid-template-columns:1fr 1fr;}.hs{padding:20px 16px 0 0;}}
 
@@ -211,13 +212,13 @@ footer{background:var(--ink);border-top:1px solid rgba(243,238,228,.1);padding:4
     <p class="hero-sub reveal">Ironwood turns fragmented public listings into district-level market benchmarks — collected weekly, cleaned, deduplicated, and published with the methodology on every figure.</p>
     <div class="hero-ctas reveal">
       <a class="cta-p" href="/dashboard">Open the Terminal</a>
-      <a class="cta-g" href="#coverage">Coverage — 8 markets live</a>
+      <a class="cta-g" href="#coverage">Coverage — <span data-live="markets">5</span> markets live</a>
     </div>
     <div class="hero-stats reveal">
-      <div class="hs"><b>102,946</b><span>Listings observed · Aug 2026</span></div>
-      <div class="hs"><b>8<i>&hairsp;live</i></b><span>Markets across North, East, West &amp; Southern Africa</span></div>
-      <div class="hs"><b>4,120</b><span>District markets tracked</span></div>
-      <div class="hs"><b>36</b><span>Cities covered</span></div>
+      <div class="hs"><b data-live="listings">300,440</b><span>Listings observed · <time data-live="asof">30 Nov 2026</time></span></div>
+      <div class="hs"><b><span data-live="markets">5</span><i>&hairsp;live</i></b><span>Markets across North, East, West &amp; Southern Africa</span></div>
+      <div class="hs"><b data-live="districts">2,175</b><span>District markets tracked</span></div>
+      <div class="hs"><b data-live="cities">28</b><span>Cities covered</span></div>
     </div>
   </div>
 </header>
@@ -276,20 +277,20 @@ footer{background:var(--ink);border-top:1px solid rgba(243,238,228,.1);padding:4
   <div class="wrap">
     <div class="kicker reveal">04 · Coverage</div>
     <h2 class="thesis reveal">One engine. Market by market.</h2>
-    <p class="prose reveal">Eight markets are live today. Collectors are already built for the next wave — each new market feeds the same clean dataset.</p>
+    <p class="prose reveal"><span data-live="markets-word">Five</span> markets are live today. Collectors are already built for the next wave — each new market feeds the same clean dataset.</p>
     <div class="manifest reveal">
-      <div class="mrow"><span class="mnum">MARKET 01</span><span class="mname">Morocco<small>Casablanca · Marrakech · Rabat · Tangier · Fez · Agadir</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 02</span><span class="mname">Tunisia<small>Tunis · La Marsa · Hammamet · Sousse · Sfax</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 03</span><span class="mname">Kenya<small>Nairobi · Mombasa · Kiambu · Machakos</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 04</span><span class="mname">Egypt<small>Cairo · Alexandria · Giza</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 05</span><span class="mname">Nigeria<small>Lagos · Abuja · Port Harcourt</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 06</span><span class="mname">South Africa<small>Cape Town · Pretoria · Durban · Johannesburg</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 07</span><span class="mname">Uganda<small>Kampala · Wakiso</small></span><span class="tag live">Live</span></div>
-      <div class="mrow"><span class="mnum">MARKET 08</span><span class="mname">Ethiopia<small>Addis Ababa</small></span><span class="tag live">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 01</span><span class="mname">Morocco<small>Casablanca · Marrakech · Rabat · Tangier · Fez · Agadir</small></span><span class="tag live" data-market="morocco">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 02</span><span class="mname">Tunisia<small>Tunis · La Marsa · Hammamet · Sousse · Sfax</small></span><span class="tag live" data-market="tunisia">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 03</span><span class="mname">Kenya<small>Nairobi · Mombasa · Kiambu · Machakos</small></span><span class="tag built" data-market="kenya">Under review</span></div>
+      <div class="mrow"><span class="mnum">MARKET 04</span><span class="mname">Egypt<small>Cairo · Alexandria · Giza</small></span><span class="tag live" data-market="egypt">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 05</span><span class="mname">Nigeria<small>Lagos · Abuja · Port Harcourt</small></span><span class="tag live" data-market="nigeria">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 06</span><span class="mname">South Africa<small>Cape Town · Pretoria · Durban · Johannesburg</small></span><span class="tag live" data-market="southafrica">Live</span></div>
+      <div class="mrow"><span class="mnum">MARKET 07</span><span class="mname">Uganda<small>Kampala · Wakiso</small></span><span class="tag built" data-market="uganda">Under review</span></div>
+      <div class="mrow"><span class="mnum">MARKET 08</span><span class="mname">Ethiopia<small>Addis Ababa</small></span><span class="tag built" data-market="ethiopia">Under review</span></div>
       <div class="mrow"><span class="mnum">NEXT WAVE</span><span class="mname" style="font-size:15px;">Senegal · Côte d’Ivoire · Ghana<small>collectors built, pre-publication</small></span><span class="tag built">Collectors built</span></div>
       <div class="mrow"><span class="mnum">&nbsp;</span><span class="mname" style="font-size:15px;">Tanzania · Algeria · Mauritius · Zimbabwe +<small>collectors built, pre-publication</small></span><span class="tag built">Collectors built</span></div>
     </div>
-    <div class="mfoot reveal"><span>COVERAGE · 08 LIVE / 35 TARGET</span><span>ENGINE · OPERATIONAL</span></div>
+    <div class="mfoot reveal"><span>COVERAGE · <span data-live="markets-2d">05</span> LIVE / 35 TARGET</span><span>ENGINE · OPERATIONAL</span></div>
   </div>
 </section>
 
@@ -304,7 +305,7 @@ footer{background:var(--ink);border-top:1px solid rgba(243,238,228,.1);padding:4
         <h3>Full terminal access</h3>
         <div class="price">$499 <small>/ MONTH · PER SEAT</small></div>
         <ul>
-          <li>All live markets — eight and growing</li>
+          <li>All live markets — <span data-live="markets-word-lc">five</span> and growing</li>
           <li>District benchmarks, pipeline, research layer, macro</li>
           <li>Monthly PDF market reports</li>
           <li>Exports and data explorer</li>

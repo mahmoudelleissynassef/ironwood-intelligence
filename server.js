@@ -38,9 +38,10 @@ function redirect(res, location) {
   send(res, 308, 'Redirecting...', { Location: location, 'Content-Type': 'text/plain' });
 }
 
-function serveFile(req, res, filePath) {
+function serveFile(req, res, filePath, transform) {
   fs.readFile(filePath, (err, data) => {
     if (err) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
+    if (transform) data = Buffer.from(transform(data.toString('utf8')), 'utf8');
     const ext = path.extname(filePath).toLowerCase();
     const headers = {
       'Content-Type': MIME[ext] || 'application/octet-stream',
@@ -68,7 +69,7 @@ function serveFile(req, res, filePath) {
 // builds, so everything committed was reachable — CLAUDE.md included, which
 // lists the admin account, infrastructure URLs, sheet and credential IDs.
 const BLOCKED_FILES = new Set([
-  '/server.js', '/stripe-webhook.js', '/package.json', '/package-lock.json',
+  '/server.js', '/stripe-webhook.js', '/landing-stats.js', '/package.json', '/package-lock.json',
   '/railway.json', '/vercel.json', '/.railwayignore', '/.gitignore',
 ]);
 const BLOCKED_EXTS = new Set([
@@ -105,6 +106,10 @@ const stripeWebhook = stripe.makeHandler({
   db: process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY
     ? stripe.makeDb(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY) : null,
 });
+
+// Landing headline figures follow each published run (see landing-stats.js).
+const landingStats = require('./landing-stats').makeLandingStats();
+landingStats.start();
 
 const server = http.createServer((req, res) => {
   let pathname;
@@ -150,7 +155,7 @@ const server = http.createServer((req, res) => {
   } else if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     file = 'admin-index.html';
   }
-  if (file) return serveFile(req, res, path.join(ROOT, file));
+  if (file) return serveFile(req, res, path.join(ROOT, file), file === 'index.html' ? landingStats.apply : null);
 
   // ── static files ──
   const direct = resolveSafe(pathname);
