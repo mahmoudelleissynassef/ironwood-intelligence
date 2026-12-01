@@ -746,7 +746,9 @@ table.xmt{width:100%;border-collapse:collapse;}
 .heat-cell .hc-s{font-size:9.5px;color:var(--ink4);margin-top:1px;}
 </style>
 <style>
-.skel{background:linear-gradient(90deg,rgba(228,221,207,.08) 25%,rgba(228,221,207,.16) 50%,rgba(228,221,207,.08) 75%);background-size:200% 100%;animation:skel 1.4s ease infinite;border-radius:6px;}
+/* max-width: the fixed-width placeholders (340/460px) widened the whole page on
+   phones, which pushed the sign-in card off the right edge. */
+.skel{max-width:100%;background:linear-gradient(90deg,rgba(228,221,207,.08) 25%,rgba(228,221,207,.16) 50%,rgba(228,221,207,.08) 75%);background-size:200% 100%;animation:skel 1.4s ease infinite;border-radius:6px;}
 @keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none;}}
 </style>
@@ -1049,7 +1051,7 @@ body.no-period #period-toggle{display:none!important;}
     <div class="pg" id="pg-markets"></div>
     <div class="pg active" id="pg-market-terminal">
       <span id="mt-subtitle" style="display:none;"></span>
-      <div class="v2-head"><div>
+      <div class="v2-head"><div style="flex:1;min-width:0;">
         <div class="skel" style="width:130px;height:12px;margin-bottom:12px;"></div>
         <div class="skel" style="width:340px;height:30px;margin-bottom:10px;"></div>
         <div class="skel" style="width:460px;height:13px;"></div>
