@@ -90,6 +90,16 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,248,.96);border-bo
 .btn-box{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.05em;padding:9px 18px;background:var(--ink);color:var(--paper);transition:background .15s;}
 .btn-box:hover{background:var(--ink80);}
 @media(max-width:900px){.nav-links{display:none;}}
+.signin,.btn-box{white-space:nowrap;}
+@media(max-width:640px){
+  .wrap{padding:0 20px;}
+  .nav-in{padding:0 16px;gap:12px;}
+  .nav-cta{gap:12px;}
+  .btn-box{padding:9px 12px;}
+}
+@media(max-width:420px){.brand-t small{display:none;}}
+/* "Sign in" and "Open Terminal" both go to /dashboard; the smallest phones keep one. */
+@media(max-width:360px){.signin{display:none;}}
 
 /* ── HERO (ink) ── */
 .hero{background:var(--ink);padding:130px 0 90px;}
@@ -99,6 +109,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,248,.96);border-bo
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:78px;}
 .cta-p{font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:.05em;padding:14px 28px;background:var(--gold);color:var(--ink);transition:background .15s;}
 .cta-p:hover{background:var(--gold-lt);}
+@media(max-width:640px){.cta-p{padding:14px 20px;max-width:100%;overflow-wrap:anywhere;}}
 .cta-g{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:15px 22px;border:1px solid rgba(243,238,228,.25);color:var(--cream);transition:border-color .15s;}
 .cta-g:hover{border-color:var(--gold-lt);}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(243,238,228,.12);}
@@ -146,6 +157,15 @@ nav{position:sticky;top:0;z-index:100;background:rgba(252,251,248,.96);border-bo
 .tag.live{background:var(--gold);color:var(--ink);font-weight:600;}
 .tag.built{border:1px solid var(--line);color:var(--slate);}
 .mfoot{display:flex;justify-content:space-between;margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);}
+/* Phones: the 130px | name | 150px grid can't fit, so the market number moves
+   above the name, the cities drop under it, and the tag keeps its own column. */
+@media(max-width:640px){
+  .mrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;}
+  .mrow .mnum{grid-column:1/-1;}
+  .mrow .mname small{display:block;margin:4px 0 0;}
+  .tag{white-space:nowrap;}
+  .mfoot{flex-wrap:wrap;gap:8px 16px;}
+}
 
 /* ── pricing ── */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:58px;max-width:920px;}
